@@ -89,7 +89,7 @@
         <div class="card">
           <h2 style="margin-top:0;">Send a message</h2>
 
-          <form id="contact-form" class="contact-form">
+          <form id="contact-form" class="contact-form" method="post" action="https://formspree.io/f/xwvvpzaj">
             <input type="hidden" name="_subject" value="New lead — Love Crafted Digital" />
             <input type="hidden" name="_next" value="thank-you.html" />
             <input type="text" name="_gotcha" style="display:none" autocomplete="off" />
@@ -121,12 +121,17 @@
             </div>
 
             <div class="field">
-              <label for="c-contact">Preferred contact</label>
+              <label for="c-contact">Preferred follow-up</label>
               <select id="c-contact" name="preferred_contact">
                 <option value="Email" selected>Email</option>
                 <option value="Text">Text</option>
                 <option value="Call (after email)">Call (after email)</option>
               </select>
+            </div>
+
+            <div class="field">
+              <label for="c-phone">Phone number (for texts or calls)</label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" />
             </div>
 
             <div class="field">
@@ -143,10 +148,10 @@
             <button class="btn primary" type="submit">Send message</button>
 
             <p class="hint" style="margin-top:12px;">
-              Email comes first. Calls come later if needed.
+              I’ll email you first. Choose how you’d like me to follow up.
             </p>
 
-            <p id="form-status" class="form-status" style="margin-top:.75rem;display:none;"></p>
+            <p id="form-status" role="status" class="form-status" style="margin-top:.75rem;display:none;"></p>
           </form>
         </div>
 
@@ -254,9 +259,15 @@
 </footer>
 
 <script src="js/main.js" defer></script>
-</body>
-</html>
-<!-- Keep your existing JS. This is where your Formspree endpoint already lives. -->
-<script src="js/main.js" defer></script>
+<script>
+  const followUp = document.getElementById("c-contact");
+  const phone = document.getElementById("c-phone");
+  function updatePhoneRequirement() {
+    phone.required = followUp.value !== "Email";
+  }
+  followUp.addEventListener("change", updatePhoneRequirement);
+  window.addEventListener("pageshow", updatePhoneRequirement);
+  updatePhoneRequirement();
+</script>
 </body>
 </html>
